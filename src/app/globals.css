@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Change the school's colours here */
+@theme {
+  --color-royal: #1c4db5;
+  --color-navy: #163e96;
+  --color-midnight: #102f78;
+  --color-sun: #ffcb2e;
+  --color-ink: #14213d;
+  --color-muted: #4b5975;
+  --color-line: #d9e3f4;
+  --color-mist: #eef5ff;
+  --color-butter: #fff4cf;
+  --color-bronze: #744d00;
+  --color-brick: #cf3f2e;
+  --color-leaf: #16784d;
+  --color-coral: #ff9d8c;
+  --color-mint: #8be0b4;
+  --color-azure: #8fd0ff;
+  --color-haze: #d5e2fb;
+
+  --breakpoint-nav: 66.25rem;
+  --shadow-card: 0 6px 18px #14213d12;
+  --shadow-float: 0 10px 30px #14213d1a;
+  --animate-ticker: ticker 48s linear infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-hindi: var(--font-mukta), "Noto Sans Devanagari", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+  }
+  body {
+    @apply bg-white font-sans text-[16.5px] leading-[1.65] text-ink;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-balance;
+    font-variant-numeric: lining-nums;
+    line-height: 1.18;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Side gutters that respect phone notches */
+@utility gutter {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+/* Flat, bordered cards: thin line, small radius, accent border on hover */
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: white;
+  transition: border-color 0.2s;
+  &:hover {
+    border-color: var(--color-royal);
+  }
+}
+@utility card-dark {
+  border: 1px solid #ffffff2e;
+  border-radius: 10px;
+  background: transparent;
+  transition: border-color 0.2s;
+  &:hover {
+    border-color: var(--color-sun);
+  }
+}
+
+/* Stop the page scrolling behind the enquiry pop-up */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
